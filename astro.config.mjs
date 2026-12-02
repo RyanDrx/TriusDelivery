@@ -1,9 +1,24 @@
+import { writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sanity from '@sanity/astro';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 import { sanityConfig } from './src/utils/sanity-client';
+
+/** IndexNow keys: 8 to 128 characters of a-z, A-Z, 0-9 and dashes (netlify/lib/indexnow.ts checks the same). */
+const INDEXNOW_KEY_SHAPE = /^[A-Za-z0-9-]{8,128}$/;
+// The IndexNow key file at the site root, written from the environment at build so the key is never in git.
+const indexNowKeyFile = () => ({
+    name: 'indexnow-key-file',
+    hooks: {
+        'astro:build:done': async ({ dir }) => {
+            const key = process.env.INDEXNOW_KEY;
+            if (key === undefined || !INDEXNOW_KEY_SHAPE.test(key)) return;
+            await writeFile(new URL(`${key}.txt`, dir), key);
+        }
+    }
+});
 
 // https://astro.build/config
 export default defineConfig({
@@ -38,6 +53,7 @@ export default defineConfig({
                 return { ...item, priority };
             }
         }),
+        indexNowKeyFile(),
         // Only add Sanity integration if projectId is properly configured
         sanityConfig.projectId !== 'placeholder-project-id' ? sanity(sanityConfig) : null
     ].filter(Boolean),

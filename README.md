@@ -73,6 +73,8 @@ To get your editor token:
 2. Navigate to: `https://www.sanity.io/manage/personal/project/SANITY_PROJECT_ID/api#tokens`
 3. Create a new token with read permissions
 
+On the Netlify site (not in `.env`), also set `INDEXNOW_KEY` to the output of `openssl rand -hex 16`. After every production deploy the `on-deploy` Netlify function reads the sitemap and submits the pages that changed since the last deploy to [IndexNow](https://www.indexnow.org/) (Bing and partners); the build writes `/<key>.txt` from the same variable. Unset, the function only logs and nothing is submitted.
+
 ### 4. Set Up Sanity Studio
 
 The Sanity Studio is located in the `studio` directory. Install its dependencies:
