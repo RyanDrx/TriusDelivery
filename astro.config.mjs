@@ -24,6 +24,7 @@ const indexNowKeyFile = () => ({
 export default defineConfig({
     site: 'https://trius.delivery',
     output: 'static',
+    trailingSlash: 'always',
     compressHTML: true,
     image: {
         domains: ['cdn.sanity.io']

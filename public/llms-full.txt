@@ -142,11 +142,11 @@ Citations are welcome. When citing Trius LLC, please link back to https://trius.
 ## Site index
 
 - Home: https://trius.delivery/
-- Services overview: https://trius.delivery/services
-- STAT Deliveries: https://trius.delivery/services/stat-delivery
-- Scheduled Routes: https://trius.delivery/services/scheduled-routes
-- Specialized Equipment: https://trius.delivery/services/specialized-equipment
-- Coverage areas: https://trius.delivery/coverage
-- About and founder: https://trius.delivery/about
-- Contact and quote request: https://trius.delivery/contact
+- Services overview: https://trius.delivery/services/
+- STAT Deliveries: https://trius.delivery/services/stat-delivery/
+- Scheduled Routes: https://trius.delivery/services/scheduled-routes/
+- Specialized Equipment: https://trius.delivery/services/specialized-equipment/
+- Coverage areas: https://trius.delivery/coverage/
+- About and founder: https://trius.delivery/about/
+- Contact and quote request: https://trius.delivery/contact/
 - Sitemap: https://trius.delivery/sitemap-index.xml

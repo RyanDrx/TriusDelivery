@@ -26,14 +26,14 @@ const ctaData = {
             _key: '1',
             _type: 'actionButton',
             label: 'Check Coverage',
-            url: '/contact',
+            url: '/contact/',
             theme: 'primary'
         },
         {
             _key: '2',
             _type: 'actionLink',
             label: 'View Our Services',
-            url: '/services'
+            url: '/services/'
         }
     ]
 };
@@ -95,11 +95,11 @@ const schema = graphCoverage();
 
             <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="/contact" class="btn btn-secondary btn-lg px-8 py-4 text-lg font-bold hover:scale-105 transition-all duration-300">
+                <a href="/contact/" class="btn btn-secondary btn-lg px-8 py-4 text-lg font-bold hover:scale-105 transition-all duration-300">
                     Check Availability
                 </a>
                 <a
-                    href="/services"
+                    href="/services/"
                     class="text-white font-semibold hover:text-secondary-light transition-colors duration-300 flex items-center gap-2"
                 >
                     View Our Services
@@ -222,7 +222,7 @@ const schema = graphCoverage();
             <div class="mt-10 text-center">
                 <p class="text-base text-slate-600">
                     Need confirmation for a specific hospital, clinic, laboratory, or surgery center?
-                    <a href="/contact" class="ml-1 font-bold text-primary hover:text-primary-dark">Request coverage details.</a>
+                    <a href="/contact/" class="ml-1 font-bold text-primary hover:text-primary-dark">Request coverage details.</a>
                 </p>
             </div>
         </div>

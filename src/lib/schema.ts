@@ -39,6 +39,11 @@ export const ORG_ID = ORIGIN + '#org';
 export const WEBSITE_ID = ORIGIN + '#website';
 export const FOUNDER_ID = ORIGIN + '#kevin-hyatt';
 
+/** Canonical page URL: every page is served with a trailing slash. */
+export function pageUrl(path: string, query = ''): string {
+    return ORIGIN + path.replace(/^\/|\/$/g, '') + '/' + query;
+}
+
 // Shared contact info (re-exported from src/data/contact.ts, the single source of truth)
 export const DISPATCH_EMAIL: string = CONTACT_DISPATCH_EMAIL;
 export const SALES_EMAIL: string = CONTACT_SALES_EMAIL;
@@ -197,7 +202,7 @@ export function breadcrumb(items: Array<{ name: string; url: string }>, id?: str
                 '@type': 'ListItem' as const,
                 position: i + 2,
                 name: item.name,
-                item: ORIGIN + item.url.replace(/^\//, '')
+                item: pageUrl(item.url)
             }))
         ]
     };
@@ -214,7 +219,7 @@ interface WebPageOpts {
 }
 
 export function webPage(opts: WebPageOpts): WebPage {
-    const url = ORIGIN + opts.path.replace(/^\//, '');
+    const url = pageUrl(opts.path);
     const id = `${url}#webpage`;
     const buildDate = new Date().toISOString().split('T')[0];
     return {
@@ -272,7 +277,7 @@ export function statesServed(): State[] {
 }
 
 export function contactPage(): ContactPage {
-    const url = ORIGIN + 'contact';
+    const url = pageUrl('contact');
     return {
         '@type': 'ContactPage',
         '@id': `${url}#webpage`,
@@ -302,11 +307,11 @@ export function serviceStat(): Service {
         areaServed: [...SERVICE_STATES],
         isRelatedTo: [{ '@id': ORIGIN + '#service-routes' }, { '@id': ORIGIN + '#service-equipment' }],
         description: 'Rapid, secure transport of specimens, organs, and urgent medical equipment with documented chain of custody and real time tracking.',
-        termsOfService: ORIGIN + 'terms',
-        url: ORIGIN + 'services/stat-delivery',
+        termsOfService: pageUrl('terms'),
+        url: pageUrl('services/stat-delivery'),
         offers: {
             '@type': 'Offer',
-            url: ORIGIN + 'contact?service=stat',
+            url: pageUrl('contact', '?service=stat'),
             availability: 'https://schema.org/InStock',
             priceSpecification: {
                 '@type': 'PriceSpecification',
@@ -332,10 +337,10 @@ export function serviceRoutes(): Service {
         areaServed: [...SERVICE_STATES],
         description:
             'Recurring pickups and deliveries for clinics, labs, and research centers. Route optimization improves reliability and reduces transit time.',
-        url: ORIGIN + 'services/scheduled-routes',
+        url: pageUrl('services/scheduled-routes'),
         offers: {
             '@type': 'Offer',
-            url: ORIGIN + 'contact?service=routes',
+            url: pageUrl('contact', '?service=routes'),
             availability: 'https://schema.org/InStock',
             priceSpecification: {
                 '@type': 'PriceSpecification',
@@ -360,10 +365,10 @@ export function serviceEquipment(): Service {
         provider: { '@id': ORG_ID },
         areaServed: [...SERVICE_STATES],
         description: 'Secure delivery of fragile or regulated medical devices with trained handlers and temperature controlled or secure vehicles as needed.',
-        url: ORIGIN + 'services/specialized-equipment',
+        url: pageUrl('services/specialized-equipment'),
         offers: {
             '@type': 'Offer',
-            url: ORIGIN + 'contact?service=equipment',
+            url: pageUrl('contact', '?service=equipment'),
             availability: 'https://schema.org/InStock',
             priceSpecification: {
                 '@type': 'PriceSpecification',
@@ -385,7 +390,7 @@ export function graphHome(): Graph {
 }
 
 export function graphAbout(): Graph {
-    const breadcrumbId = ORIGIN + 'about#breadcrumb';
+    const breadcrumbId = pageUrl('about') + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -403,7 +408,7 @@ export function graphAbout(): Graph {
 }
 
 export function graphCoverage(): Graph {
-    const breadcrumbId = ORIGIN + 'coverage#breadcrumb';
+    const breadcrumbId = pageUrl('coverage') + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -420,7 +425,7 @@ export function graphCoverage(): Graph {
 }
 
 export function graphContact(): Graph {
-    const breadcrumbId = ORIGIN + 'contact#breadcrumb';
+    const breadcrumbId = pageUrl('contact') + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -430,7 +435,7 @@ export function graphContact(): Graph {
 }
 
 export function graphServices(): Graph {
-    const breadcrumbId = ORIGIN + 'services#breadcrumb';
+    const breadcrumbId = pageUrl('services') + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -450,7 +455,7 @@ export function graphServices(): Graph {
 
 export function graphServiceStat(): Graph {
     const path = 'services/stat-delivery';
-    const breadcrumbId = ORIGIN + path + '#breadcrumb';
+    const breadcrumbId = pageUrl(path) + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -462,7 +467,7 @@ export function graphServiceStat(): Graph {
                 'Urgent STAT medical courier service for specimens, organs, surgical instruments, and other time-sensitive medical materials. 24/7 dispatch with verified chain of custody.',
             breadcrumbId
         }),
-        faqPage(ORIGIN + path + '#faq', statFaqs),
+        faqPage(pageUrl(path) + '#faq', statFaqs),
         breadcrumb(
             [
                 { name: 'Services', url: 'services' },
@@ -475,7 +480,7 @@ export function graphServiceStat(): Graph {
 
 export function graphServiceRoutes(): Graph {
     const path = 'services/scheduled-routes';
-    const breadcrumbId = ORIGIN + path + '#breadcrumb';
+    const breadcrumbId = pageUrl(path) + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -487,7 +492,7 @@ export function graphServiceRoutes(): Graph {
                 'Recurring medical courier routes for laboratories, hospitals, clinics, and research centers. Daily, weekly, or custom schedules with dedicated couriers.',
             breadcrumbId
         }),
-        faqPage(ORIGIN + path + '#faq', routesFaqs),
+        faqPage(pageUrl(path) + '#faq', routesFaqs),
         breadcrumb(
             [
                 { name: 'Services', url: 'services' },
@@ -500,7 +505,7 @@ export function graphServiceRoutes(): Graph {
 
 export function graphServiceEquipment(): Graph {
     const path = 'services/specialized-equipment';
-    const breadcrumbId = ORIGIN + path + '#breadcrumb';
+    const breadcrumbId = pageUrl(path) + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
@@ -512,7 +517,7 @@ export function graphServiceEquipment(): Graph {
                 'Secure transport of fragile, regulated, and temperature-sensitive medical equipment. Temperature-controlled vehicles, hazmat-certified handlers, full insurance.',
             breadcrumbId
         }),
-        faqPage(ORIGIN + path + '#faq', equipmentFaqs),
+        faqPage(pageUrl(path) + '#faq', equipmentFaqs),
         breadcrumb(
             [
                 { name: 'Services', url: 'services' },
@@ -524,7 +529,7 @@ export function graphServiceEquipment(): Graph {
 }
 
 export function graphLegal(slug: 'privacy' | 'terms', name: string, description: string): Graph {
-    const breadcrumbId = ORIGIN + slug + '#breadcrumb';
+    const breadcrumbId = pageUrl(slug) + '#breadcrumb';
     return withGraph(
         localBusiness(),
         webSite(),
