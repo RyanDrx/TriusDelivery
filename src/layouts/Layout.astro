@@ -9,16 +9,15 @@ import '@fontsource/orbitron/900.css';
 
 interface Props {
     title: string;
-    addTitleSuffix?: boolean;
     description?: string;
     image?: CustomImage;
 }
 
-const { addTitleSuffix, description, image } = Astro.props;
+const { description, image } = Astro.props;
 
 const configData: SiteConfig = (await fetchData()) || {};
-const titleSuffix = configData.titleSuffix && addTitleSuffix !== false ? configData.titleSuffix : undefined;
-const title = [Astro.props.title, titleSuffix].filter(Boolean).join(' | ');
+// Page titles already carry the brand; the CMS titleSuffix appended a stray "| Company" in production.
+const title = Astro.props.title;
 const resolvedImage = image?.src ? { src: new URL(image.src, Astro.site).toString() } : undefined;
 const canonicalURL = new URL(Astro.request.url, Astro.site);
 
@@ -60,27 +59,27 @@ const fallbackHeader = {
             _key: '1',
             _type: 'actionLink',
             label: 'Services',
-            url: '/services',
+            url: '/services/',
             children: [
                 {
                     _key: '1a',
                     _type: 'actionLink',
                     label: 'STAT Deliveries',
-                    url: '/services/stat-delivery',
+                    url: '/services/stat-delivery/',
                     description: 'Urgent medical transport with real-time tracking'
                 },
                 {
                     _key: '1b',
                     _type: 'actionLink',
                     label: 'Scheduled Routes',
-                    url: '/services/scheduled-routes',
+                    url: '/services/scheduled-routes/',
                     description: 'Reliable recurring pickups and deliveries'
                 },
                 {
                     _key: '1c',
                     _type: 'actionLink',
                     label: 'Specialized Equipment',
-                    url: '/services/specialized-equipment',
+                    url: '/services/specialized-equipment/',
                     description: 'Secure transport of fragile medical devices'
                 }
             ]
@@ -89,19 +88,19 @@ const fallbackHeader = {
             _key: '2',
             _type: 'actionLink',
             label: 'About',
-            url: '/about'
+            url: '/about/'
         },
         {
             _key: '3',
             _type: 'actionLink',
             label: 'Coverage',
-            url: '/coverage'
+            url: '/coverage/'
         },
         {
             _key: '4',
             _type: 'actionButton',
             label: 'Contact',
-            url: '/contact'
+            url: '/contact/'
         }
     ]
 };
@@ -174,12 +173,12 @@ function formatCanonicalURL(url: string | URL) {
         {resolvedImage?.src && <meta property="og:image" content={resolvedImage.src} />}
 
         <!-- X/Twitter -->
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:domain" content="trius.delivery" />
-        <meta property="twitter:url" content={formatCanonicalURL(canonicalURL)} />
-        <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content={description} />
-        {resolvedImage?.src && <meta property="twitter:image" content={resolvedImage.src} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:domain" content="trius.delivery" />
+        <meta name="twitter:url" content={formatCanonicalURL(canonicalURL)} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        {resolvedImage?.src && <meta name="twitter:image" content={resolvedImage.src} />}
 
         <!-- Ahrefs Web Analytics -->
         <script

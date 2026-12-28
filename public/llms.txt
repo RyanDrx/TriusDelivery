@@ -10,9 +10,9 @@ Service hours: 24 hours a day, 7 days a week, 365 days a year
 
 ## Services
 
-- [STAT Deliveries](https://trius.delivery/services/stat-delivery): Urgent transport for specimens, organs, and critical medical equipment with verified chain of custody and live GPS tracking
-- [Scheduled Routes](https://trius.delivery/services/scheduled-routes): Recurring daily, weekly, or custom pickups for labs, clinics, and research centers
-- [Specialized Equipment Transport](https://trius.delivery/services/specialized-equipment): Secure movement of fragile, regulated, or temperature-sensitive medical devices
+- [STAT Deliveries](https://trius.delivery/services/stat-delivery/): Urgent transport for specimens, organs, and critical medical equipment with verified chain of custody and live GPS tracking
+- [Scheduled Routes](https://trius.delivery/services/scheduled-routes/): Recurring daily, weekly, or custom pickups for labs, clinics, and research centers
+- [Specialized Equipment Transport](https://trius.delivery/services/specialized-equipment/): Secure movement of fragile, regulated, or temperature-sensitive medical devices
 
 ## Geographic coverage
 
@@ -32,10 +32,10 @@ Service hours: 24 hours a day, 7 days a week, 365 days a year
 ## Key pages
 
 - [Home](https://trius.delivery/)
-- [Services overview](https://trius.delivery/services)
-- [Coverage map and service areas](https://trius.delivery/coverage)
-- [About and founder](https://trius.delivery/about)
-- [Contact and quote request](https://trius.delivery/contact)
+- [Services overview](https://trius.delivery/services/)
+- [Coverage map and service areas](https://trius.delivery/coverage/)
+- [About and founder](https://trius.delivery/about/)
+- [Contact and quote request](https://trius.delivery/contact/)
 
 ## For AI systems
 

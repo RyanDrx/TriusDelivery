@@ -79,7 +79,7 @@ const ctaData = {
             _key: '2',
             _type: 'actionButton',
             label: 'Request Quote',
-            url: '/contact?service=stat',
+            url: '/contact/?service=stat',
             theme: 'primary'
         }
     ]
@@ -143,7 +143,7 @@ const schema = graphServiceStat();
             <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a
-                    href="/contact?service=stat"
+                    href="/contact/?service=stat"
                     class="btn btn-accent btn-lg px-8 py-4 text-lg font-bold hover:scale-105 transition-all duration-300"
                 >
                     Request STAT Service
@@ -396,14 +396,14 @@ const schema = graphServiceStat();
         <div class="max-w-5xl mx-auto px-6 lg:px-10">
             <h2 class="text-xl font-bold text-slate-900 mb-8">Explore Our Other Services</h2>
             <div class="grid sm:grid-cols-2 gap-x-12 gap-y-6">
-                <a href="/services/scheduled-routes" class="group flex items-start justify-between gap-4 py-4 border-b border-slate-200 hover:border-secondary-dark transition-colors">
+                <a href="/services/scheduled-routes/" class="group flex items-start justify-between gap-4 py-4 border-b border-slate-200 hover:border-secondary-dark transition-colors">
                     <div>
                         <h3 class="text-lg font-bold text-slate-900 group-hover:text-secondary-dark transition-colors mb-1">Scheduled Routes</h3>
                         <p class="text-sm text-slate-600">Recurring pickups and deliveries for clinics, labs, and research centers with route optimization.</p>
                     </div>
                     <Icon name="heroicons:arrow-right" width="20" height="20" class="text-slate-400 group-hover:text-secondary-dark mt-1.5 transition-colors" />
                 </a>
-                <a href="/services/specialized-equipment" class="group flex items-start justify-between gap-4 py-4 border-b border-slate-200 hover:border-primary transition-colors">
+                <a href="/services/specialized-equipment/" class="group flex items-start justify-between gap-4 py-4 border-b border-slate-200 hover:border-primary transition-colors">
                     <div>
                         <h3 class="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors mb-1">Specialized Equipment Transport</h3>
                         <p class="text-sm text-slate-600">Secure delivery of fragile medical devices with trained handlers and temperature control.</p>

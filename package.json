@@ -12,6 +12,7 @@
         "format:astro": "prettier --write \"src/**/*.astro\"",
         "lint": "eslint src/",
         "lint:fix": "eslint src/ --fix",
+        "check:links": "node scripts/check-links.mjs",
         "create-project": "node ./sanity-export/create-project.js",
         "import": "node ./sanity-export/import.js",
         "export": "node ./sanity-export/export.js"
