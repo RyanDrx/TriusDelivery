@@ -54,8 +54,7 @@ export const SERVICE_STATES = ['Washington', 'Oregon', 'Idaho', 'Montana', 'Cali
 export const SERVICE_STATES_DISPLAY = ['Washington', 'Oregon', 'Idaho', 'Montana', 'Northern California'] as const;
 export const SERVICE_STATE_CODES = ['US-WA', 'US-OR', 'US-ID', 'US-MT', 'US-CA'] as const;
 
-// Location phrasing for prose (keeps the Tacoma market keyword without
-// contradicting the NAP city).
+// BASED_IN_PHRASE names the full service area so readers and AI agents do not read Trius as Tacoma-only.
 export const BASED_IN_SHORT = 'Based in Spanaway, WA' as const;
-export const BASED_IN_PHRASE = 'Based in Spanaway, WA, serving the greater Tacoma area' as const;
+export const BASED_IN_PHRASE = 'Based in Spanaway, WA, serving the Pacific Northwest and Northern California' as const;
 export const HEADQUARTERED_IN = 'Spanaway, Washington (greater Tacoma area)' as const;
