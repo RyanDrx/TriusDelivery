@@ -103,7 +103,7 @@ const year = new Date().getFullYear();
                     />
                     <div>
                         <div class="font-brand font-black text-xl tracking-wide text-white leading-none">TRIUS LLC</div>
-                        <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/60 mt-1.5">
+                        <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75 mt-1.5">
                             Medical Couriers
                         </div>
                     </div>
@@ -136,7 +136,7 @@ const year = new Date().getFullYear();
             {
                 navColumns.map((col) => (
                     <nav class="lg:col-span-2" aria-label={col.heading}>
-                        <h2 class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/60 mb-5">
+                        <h2 class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75 mb-5">
                             {col.heading}
                         </h2>
                         <ul class="space-y-3">
@@ -164,7 +164,7 @@ const year = new Date().getFullYear();
         <!-- Email + address row -->
         <div class="mt-12 pt-10 border-t border-white/10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 text-sm">
             <div>
-                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/60 mb-2">Email</div>
+                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75 mb-2">Email</div>
                 <a
                     href={EMAIL_HREF}
                     class="text-white/90 hover:text-white transition-colors break-all"
@@ -173,17 +173,17 @@ const year = new Date().getFullYear();
                 </a>
             </div>
             <div>
-                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/60 mb-2">Headquarters</div>
+                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75 mb-2">Headquarters</div>
                 <address class="text-white/90 not-italic leading-relaxed">
                     {ADDRESS.streetAddress}<br />
                     {ADDRESS_LINE_2}
                 </address>
             </div>
             <div>
-                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/60 mb-2">Hours</div>
+                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75 mb-2">Hours</div>
                 <p class="text-white/90">
                     Always on, 365 days a year.<br />
-                    <span class="text-white/60">A real person answers.</span>
+                    <span class="text-white/75">A real person answers.</span>
                 </p>
             </div>
         </div>
@@ -191,7 +191,7 @@ const year = new Date().getFullYear();
         <!-- Coverage strip -->
         <div class="mt-12 pt-10 border-t border-white/10">
             <div class="flex flex-col lg:flex-row lg:items-baseline gap-3 lg:gap-6">
-                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/60 shrink-0">
+                <div class="text-[0.65rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75 shrink-0">
                     Service Area
                 </div>
                 <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[0.95rem] text-white/90">
@@ -212,7 +212,7 @@ const year = new Date().getFullYear();
             {
                 microStats.map((stat) => (
                     <div class="flex items-baseline gap-2">
-                        <span class="text-[0.6rem] font-mono font-bold tracking-[0.22em] uppercase text-white/55">
+                        <span class="text-[0.6rem] font-mono font-bold tracking-[0.22em] uppercase text-white/75">
                             {stat.label}
                         </span>
                         <span class="text-sm font-bold text-white/90 tabular-nums font-mono">{stat.value}</span>
@@ -235,7 +235,7 @@ const year = new Date().getFullYear();
 
     <!-- Bottom bar -->
     <div class="relative border-t border-white/10 bg-black/15">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
             <div class="text-center sm:text-left">
                 <span>&copy; {year} Trius LLC.</span>
                 <span class="mx-1.5 text-white/25">/</span>
@@ -246,10 +246,10 @@ const year = new Date().getFullYear();
                 href="https://rndtnd.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex items-center gap-2 text-white/55 hover:text-white/90 transition-colors duration-200"
+                class="group inline-flex items-center gap-2 text-white/75 hover:text-white/90 transition-colors duration-200"
             >
                 <span class="font-medium">Crafted by</span>
-                <span class="font-semibold tracking-wide text-white/60 group-hover:text-white transition-colors">
+                <span class="font-semibold tracking-wide text-white/75 group-hover:text-white transition-colors">
                     RND_TND
                 </span>
                 <Icon

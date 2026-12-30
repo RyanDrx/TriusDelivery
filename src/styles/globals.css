@@ -40,7 +40,7 @@
     }
 
     .btn-secondary {
-        @apply bg-secondary text-white border-secondary hover:bg-secondary-dark hover:border-secondary-dark focus:ring-secondary;
+        @apply bg-secondary-dark text-white border-secondary-dark hover:brightness-90 focus:ring-secondary;
     }
 
     .btn-accent {

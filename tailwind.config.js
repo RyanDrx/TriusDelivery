@@ -11,8 +11,8 @@ module.exports = {
                 },
                 secondary: {
                     DEFAULT: '#5fa843', // Healthcare Green (bridges to logo green)
-                    dark: '#4a8a33',
-                    light: '#97cc6c'
+                    dark: '#43802e', // 4.8:1 on white, so small text and white-on-green buttons pass AA
+                    light: '#a3d47a' // 4.6:1 on primary-dark
                 },
                 accent: {
                     DEFAULT: '#C53030', // Alert Red (STAT/Urgency)
