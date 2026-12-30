@@ -86,10 +86,10 @@ const stats = [
 
         <!-- Stats -->
         <div class="mt-16 lg:mt-20 pt-10 lg:pt-12 border-t border-slate-200">
-            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-y-8 sm:gap-y-0 sm:gap-x-8">
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-y-8 sm:gap-y-0 sm:gap-x-8">
                 {
                     stats.map((stat) => (
-                        <div class="flex items-start gap-4 sm:flex-col sm:items-start sm:gap-3">
+                        <li class="flex items-start gap-4 sm:flex-col sm:items-start sm:gap-3">
                             <Icon
                                 name={stat.icon}
                                 width="22"
@@ -97,16 +97,15 @@ const stats = [
                                 class="text-primary shrink-0 mt-1 sm:mt-0"
                             />
                             <div>
-                                <dt class="sr-only">{stat.label}</dt>
-                                <dd class="font-mono text-3xl lg:text-4xl font-bold text-slate-900 tabular-nums leading-none">
+                                <p class="font-mono text-3xl lg:text-4xl font-bold text-slate-900 tabular-nums leading-none">
                                     {stat.value}
-                                </dd>
-                                <dd class="text-sm text-slate-500 mt-2">{stat.label}</dd>
+                                </p>
+                                <p class="text-sm text-slate-500 mt-2">{stat.label}</p>
                             </div>
-                        </div>
+                        </li>
                     ))
                 }
-            </dl>
+            </ul>
         </div>
     </div>
 </Section>
