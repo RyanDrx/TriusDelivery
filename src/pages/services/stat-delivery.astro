@@ -211,7 +211,7 @@ const schema = graphServiceStat();
                             <Icon name="mdi:alarm-light" width="16" height="16" />
                             Decision Guide
                         </div>
-                        <h4 class="text-2xl lg:text-3xl font-bold tracking-tight leading-tight mb-5">When to Use STAT Delivery</h4>
+                        <h3 class="text-2xl lg:text-3xl font-bold tracking-tight leading-tight mb-5">When to Use STAT Delivery</h3>
                         <p class="text-base lg:text-lg text-white/80 leading-relaxed max-w-xl">
                             Use STAT service when a delay creates clinical risk, disrupts treatment, or compromises specimen integrity. If the item
                             cannot wait for a scheduled run, it belongs in an immediate-response workflow.
@@ -233,7 +233,7 @@ const schema = graphServiceStat();
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <div class="flex items-center justify-between gap-3 mb-3">
-                                    <h5 class="text-base font-bold text-slate-900">Critical Specimens</h5>
+                                    <h4 class="text-base font-bold text-slate-900">Critical Specimens</h4>
                                     <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">Immediate</span>
                                 </div>
                                 <p class="text-sm leading-6 text-slate-600">
@@ -243,7 +243,7 @@ const schema = graphServiceStat();
 
                             <div>
                                 <div class="flex items-center justify-between gap-3 mb-3">
-                                    <h5 class="text-base font-bold text-slate-900">Organs and Tissue</h5>
+                                    <h4 class="text-base font-bold text-slate-900">Organs and Tissue</h4>
                                     <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Time Critical</span>
                                 </div>
                                 <p class="text-sm leading-6 text-slate-600">
@@ -253,7 +253,7 @@ const schema = graphServiceStat();
 
                             <div>
                                 <div class="flex items-center justify-between gap-3 mb-3">
-                                    <h5 class="text-base font-bold text-slate-900">Urgent Equipment</h5>
+                                    <h4 class="text-base font-bold text-slate-900">Urgent Equipment</h4>
                                     <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-secondary-dark">Operational</span>
                                 </div>
                                 <p class="text-sm leading-6 text-slate-600">
@@ -263,7 +263,7 @@ const schema = graphServiceStat();
 
                             <div>
                                 <div class="flex items-center justify-between gap-3 mb-3">
-                                    <h5 class="text-base font-bold text-slate-900">Pharma and Supplies</h5>
+                                    <h4 class="text-base font-bold text-slate-900">Pharma and Supplies</h4>
                                     <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-red-700">Patient Impact</span>
                                 </div>
                                 <p class="text-sm leading-6 text-slate-600">
@@ -380,7 +380,7 @@ const schema = graphServiceStat();
                                     h.color === 'secondary' && 'text-secondary-dark'
                                 ]}
                             />
-                            <h4 class="font-bold text-slate-900 mb-2">{h.heading}</h4>
+                            <h3 class="font-bold text-slate-900 mb-2">{h.heading}</h3>
                             <p class="text-sm text-slate-600 leading-relaxed">{h.body}</p>
                         </article>
                     ))
