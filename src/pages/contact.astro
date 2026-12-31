@@ -250,8 +250,7 @@ const schema = graphContact();
                                 rows="4"
                                 class="textarea textarea-bordered w-full"
                                 placeholder="Please describe your specific needs, frequency, special requirements, etc."
-                            >
-                            </textarea>
+                            ></textarea>
                         </div>
 
                         <div class="form-control">
@@ -409,20 +408,12 @@ const schema = graphContact();
         </style>
     </Section>
 
-    <!-- Hidden form for Netlify static form detection -->
-    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-        <input type="text" name="name" />
-        <input type="text" name="company" />
-        <input type="email" name="email" />
-        <input type="tel" name="phone" />
-        <select name="service">
-            <option value="stat">STAT Deliveries</option>
-            <option value="scheduled">Scheduled Routes</option>
-            <option value="equipment">Specialized Equipment Transport</option>
-            <option value="multiple">Multiple Services</option>
-            <option value="consultation">General Consultation</option>
-        </select>
-        <input type="text" name="location" />
-        <textarea name="notes"></textarea>
-    </form>
+    <script>
+        import { serviceFromQuery } from '../lib/contact-service';
+
+        // Service pages link here with ?service=...; start the form on that service.
+        const service = serviceFromQuery(window.location.search);
+        const select = document.getElementById('service');
+        if (service && select instanceof HTMLSelectElement) select.value = service;
+    </script>
 </Layout>
