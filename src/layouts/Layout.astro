@@ -204,12 +204,10 @@ function formatCanonicalURL(url: string | URL) {
             <slot />
         </main>
         <Footer {...footerData} data-sb-field-path={`${configData?._id}:footer`} />
-        <script is:inline>
-            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-                window.addEventListener('stackbitObjectsChanged', () => {
-                    window.location.reload();
-                });
-            }
-        </script>
+        {
+            import.meta.env.DEV && (
+                <script is:inline>window.addEventListener('stackbitObjectsChanged', () => window.location.reload());</script>
+            )
+        }
     </body>
 </html>
