@@ -5,6 +5,8 @@ import { join, relative } from 'node:path';
 
 const DIST = 'dist';
 const BANNED = ['dateModified', 'datePublished', 'geo'];
+// Any script whose type is JSON-LD, whatever its other attributes, attribute order, quoting or case.
+const JSON_LD_SCRIPT = /<script\b[^>]*\btype\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi;
 
 /** Problems in one page's JSON-LD blocks (already parsed). Exported for the self-check below. */
 export function schemaProblems(blocks) {
@@ -36,13 +38,16 @@ function htmlFiles(dir) {
 // Self-check of the rule itself, so a silent "0 problems" cannot come from a broken walker.
 const sample = schemaProblems([{ '@graph': [{ '@id': 'a', name: 'A', founder: { '@id': 'b' }, geo: {} }] }]);
 if (sample.join('|') !== 'has "geo"|dangling @id b') throw new Error(`check-schema self-check failed: ${sample.join('|')}`);
+const variants = `<script type="application/ld+json">1</script><script id="x" type='application/ld+json' data-a>2</script><SCRIPT TYPE=application/ld+json>3</SCRIPT><script type="module">4</script>`;
+const found = [...variants.matchAll(JSON_LD_SCRIPT)].map((m) => m[1]).join('');
+if (found !== '123') throw new Error(`check-schema self-check failed: matched scripts ${found}`);
 
 let failed = 0;
 for (const file of htmlFiles(DIST)) {
     const html = readFileSync(file, 'utf8');
     const blocks = [];
     const problems = [];
-    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    for (const match of html.matchAll(JSON_LD_SCRIPT)) {
         try {
             blocks.push(JSON.parse(match[1] ?? ''));
         } catch {
