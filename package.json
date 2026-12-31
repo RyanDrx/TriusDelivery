@@ -13,7 +13,7 @@
         "lint": "eslint src/",
         "lint:fix": "eslint src/ --fix",
         "check:links": "node scripts/check-links.mjs",
-        "test": "node --test netlify/lib/*.test.ts",
+        "test": "node --test netlify/lib/*.test.ts src/lib/*.test.ts",
         "typecheck": "tsc -p netlify/tsconfig.json",
         "create-project": "node ./sanity-export/create-project.js",
         "import": "node ./sanity-export/import.js",
