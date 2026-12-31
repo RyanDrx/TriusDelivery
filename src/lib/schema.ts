@@ -9,7 +9,6 @@ import type {
     OfferCatalog,
     Offer,
     PostalAddress,
-    GeoCoordinates,
     ContactPoint,
     Person,
     State,
@@ -61,12 +60,6 @@ export function localBusiness(): LocalBusiness {
         addressCountry: ADDRESS.country
     };
 
-    const geo: GeoCoordinates = {
-        '@type': 'GeoCoordinates',
-        latitude: '47.1037',
-        longitude: '-122.4329'
-    };
-
     const support: ContactPoint = {
         '@type': 'ContactPoint',
         contactType: 'customer support',
@@ -106,12 +99,11 @@ export function localBusiness(): LocalBusiness {
         slogan: 'Reliable medical courier services you can trust.',
         description:
             'Trius LLC provides professional medical courier services, including STAT specimen transport, scheduled medical logistics, and specialized equipment delivery across Washington, Oregon, Idaho, Montana, and California.',
-        email: `mailto:${DISPATCH_EMAIL}`,
+        email: DISPATCH_EMAIL,
         telephone: MAIN_PHONE,
         priceRange: '$$',
         foundingDate: FOUNDED_YEAR,
         address,
-        geo,
         areaServed: SERVICE_STATES.map((n) => ({ '@type': 'State', name: n })),
         serviceArea: SERVICE_STATES.map((n) => ({ '@type': 'AdministrativeArea', name: n })),
         knowsAbout: [
@@ -136,10 +128,7 @@ export function localBusiness(): LocalBusiness {
         ],
         contactPoint: [support, sales],
         hasOfferCatalog: catalog,
-        founder: { '@id': FOUNDER_ID },
-        // sameAs: populate with LinkedIn company page, Google Business Profile,
-        // BBB profile, and any industry directory listings as they're created.
-        sameAs: []
+        founder: { '@type': 'Person', '@id': FOUNDER_ID, name: FOUNDER_NAME }
     };
 }
 
@@ -177,18 +166,9 @@ export function webPageHome(): WebPage {
         about: { '@id': ORG_ID },
         primaryImageOfPage: {
             '@type': 'ImageObject',
-            url: ORIGIN + 'Images/medical-back-stethoscope.webp'
+            url: ORIGIN + 'Images/courier-back.webp'
         },
-        description: 'Professional medical courier services. STAT deliveries, scheduled routes, and specialized equipment transport in WA, OR, ID, MT, and CA.',
-        breadcrumb: { '@id': ORIGIN + '#breadcrumb-home' }
-    };
-}
-
-export function breadcrumbHome(): BreadcrumbList {
-    return {
-        '@type': 'BreadcrumbList',
-        '@id': ORIGIN + '#breadcrumb-home',
-        itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN }]
+        description: 'Professional medical courier services. STAT deliveries, scheduled routes, and specialized equipment transport in WA, OR, ID, MT, and CA.'
     };
 }
 
@@ -221,7 +201,6 @@ interface WebPageOpts {
 export function webPage(opts: WebPageOpts): WebPage {
     const url = pageUrl(opts.path);
     const id = `${url}#webpage`;
-    const buildDate = new Date().toISOString().split('T')[0];
     return {
         '@type': 'WebPage',
         '@id': id,
@@ -237,9 +216,7 @@ export function webPage(opts: WebPageOpts): WebPage {
                 url: ORIGIN + opts.image.replace(/^\//, '')
             }
         }),
-        ...(opts.breadcrumbId && { breadcrumb: { '@id': opts.breadcrumbId } }),
-        datePublished: '2022-04-15',
-        dateModified: buildDate
+        ...(opts.breadcrumbId && { breadcrumb: { '@id': opts.breadcrumbId } })
     };
 }
 
@@ -288,8 +265,6 @@ export function contactPage(): ContactPage {
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORG_ID },
         inLanguage: 'en',
-        datePublished: '2022-04-15',
-        dateModified: new Date().toISOString().split('T')[0],
         breadcrumb: { '@id': `${url}#breadcrumb` }
     };
 }
@@ -305,23 +280,12 @@ export function serviceStat(): Service {
         category: 'STAT delivery',
         provider: { '@id': ORG_ID },
         areaServed: [...SERVICE_STATES],
-        isRelatedTo: [{ '@id': ORIGIN + '#service-routes' }, { '@id': ORIGIN + '#service-equipment' }],
         description: 'Rapid, secure transport of specimens, organs, and urgent medical equipment with documented chain of custody and real time tracking.',
         termsOfService: pageUrl('terms'),
         url: pageUrl('services/stat-delivery'),
         offers: {
             '@type': 'Offer',
-            url: pageUrl('contact', '?service=stat'),
-            availability: 'https://schema.org/InStock',
-            priceSpecification: {
-                '@type': 'PriceSpecification',
-                priceCurrency: 'USD',
-                price: undefined,
-                eligibleTransactionVolume: {
-                    '@type': 'PriceSpecification',
-                    name: 'Contact for custom quote'
-                }
-            }
+            url: pageUrl('contact', '?service=stat')
         }
     };
 }
@@ -340,17 +304,7 @@ export function serviceRoutes(): Service {
         url: pageUrl('services/scheduled-routes'),
         offers: {
             '@type': 'Offer',
-            url: pageUrl('contact', '?service=routes'),
-            availability: 'https://schema.org/InStock',
-            priceSpecification: {
-                '@type': 'PriceSpecification',
-                priceCurrency: 'USD',
-                price: undefined,
-                eligibleTransactionVolume: {
-                    '@type': 'PriceSpecification',
-                    name: 'Contact for custom quote'
-                }
-            }
+            url: pageUrl('contact', '?service=routes')
         }
     };
 }
@@ -368,17 +322,7 @@ export function serviceEquipment(): Service {
         url: pageUrl('services/specialized-equipment'),
         offers: {
             '@type': 'Offer',
-            url: pageUrl('contact', '?service=equipment'),
-            availability: 'https://schema.org/InStock',
-            priceSpecification: {
-                '@type': 'PriceSpecification',
-                priceCurrency: 'USD',
-                price: undefined,
-                eligibleTransactionVolume: {
-                    '@type': 'PriceSpecification',
-                    name: 'Contact for custom quote'
-                }
-            }
+            url: pageUrl('contact', '?service=equipment')
         }
     };
 }
@@ -386,7 +330,7 @@ export function serviceEquipment(): Service {
 // ---- Page specific graphs
 
 export function graphHome(): Graph {
-    return withGraph(localBusiness(), webSite(), webPageHome(), breadcrumbHome(), homeFaqPage());
+    return withGraph(localBusiness(), webSite(), webPageHome(), homeFaqPage());
 }
 
 export function graphAbout(): Graph {
@@ -579,7 +523,7 @@ function offerRef(name: string, hashRef: string): Offer {
     return {
         '@type': 'Offer',
         name,
-        itemOffered: { '@id': ORIGIN + hashRef }
+        itemOffered: { '@type': 'Service', '@id': ORIGIN + hashRef, name }
     };
 }
 
