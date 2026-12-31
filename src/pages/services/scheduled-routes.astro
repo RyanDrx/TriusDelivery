@@ -103,7 +103,7 @@ const schema = graphServiceRoutes();
             description="Scheduled medical courier routes for clinics, hospitals, labs, and pharmacies. Recurring specimen pickups with route optimization and reliable timing."
             graph={schema}
         />
-        <link rel="preload" as="image" href="/Images/vehicle-package.webp" />
+        <link rel="preload" as="image" fetchpriority="high" href="/Images/vehicle-package.webp" />
     </Fragment>
 
     <Hero

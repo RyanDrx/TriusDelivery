@@ -444,7 +444,10 @@ const _coverageAreas = {
 
         // Initialize the map without zoom control
         const map = L.map('coverage-map', {
-            zoomControl: false
+            zoomControl: false,
+            // Let the page scroll past the map: no wheel zoom, and no one-finger drag on touch screens (pinch still zooms).
+            scrollWheelZoom: false,
+            dragging: !L.Browser.mobile
         }).setView([45.5, -116.0], 5);
 
         // Add OpenStreetMap tile layer (no API key required).
@@ -499,7 +502,7 @@ const _coverageAreas = {
                     }
                 });
             } catch (error) {
-                console.log('Could not load GeoJSON file:', error);
+                console.warn('Could not load GeoJSON file:', error);
             }
         }
 
@@ -520,9 +523,6 @@ const _coverageAreas = {
 
         // State selection function
         function selectState(stateKey) {
-            console.log('Selecting state:', stateKey);
-            console.log('Available overlays:', Object.keys(coverageOverlays));
-
             // Update button states
             stateButtons.forEach((btn) => btn.classList.remove('active'));
             const activeButton = document.querySelector(`[data-state="${stateKey}"]`);
@@ -547,7 +547,6 @@ const _coverageAreas = {
                             // GeoJSON layer styling - use eachLayer to apply to all polygons in MultiPolygon
                             geoJsonLayer.eachLayer(function (layer) {
                                 if (key === stateKey) {
-                                    console.log('Setting red color for:', key);
                                     // Selected state - bright red/accent color
                                     layer.setStyle({
                                         color: '#e63946',
@@ -568,7 +567,7 @@ const _coverageAreas = {
                                 }
                             });
                         } catch (e) {
-                            console.log('Error styling overlay for', key, e);
+                            console.warn('Error styling overlay for', key, e);
                         }
                     }
                 });
